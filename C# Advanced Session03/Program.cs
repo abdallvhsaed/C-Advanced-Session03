@@ -89,7 +89,7 @@
             //    { "Mona", "01044445555" }
             //};
 
-            
+
             //phoneBook["Omar"] = "01055556666";
             //Console.WriteLine(" Added/Updated Omar using [] syntax.");
 
@@ -114,46 +114,77 @@
             //Console.WriteLine("   Values: " + string.Join(", ", phoneBook.Values));
             #endregion
             #region Unique Email Validator
-            // 1. Create a HashSet<string> with a case-insensitive comparer
-            HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            //// 1. Create a HashSet<string> with a case-insensitive comparer
+            //HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            // 2. Add emails
-            emails.Add("ahmed@test.com");
-            emails.Add("AHMED@test.com");
-            emails.Add("sara@test.com");
-            emails.Add("Sara@Test.Com");
+            //// 2. Add emails
+            //emails.Add("ahmed@test.com");
+            //emails.Add("AHMED@test.com");
+            //emails.Add("sara@test.com");
+            //emails.Add("Sara@Test.Com");
 
-            // 3. Print Count and explain why
-            Console.WriteLine($"3. Stored emails count: {emails.Count}");
-            Console.WriteLine("   Emails: " + string.Join(", ", emails));
-            Console.WriteLine("   Why: HashSet prevents duplicates, and StringComparer.OrdinalIgnoreCase treats uppercase/lowercase versions of the same email as equal.");
-            Console.WriteLine("--------------------------------");
+            //// 3. Print Count and explain why
+            //Console.WriteLine($"3. Stored emails count: {emails.Count}");
+            //Console.WriteLine("   Emails: " + string.Join(", ", emails));
+            //Console.WriteLine("   Why: HashSet prevents duplicates, and StringComparer.OrdinalIgnoreCase treats uppercase/lowercase versions of the same email as equal.");
+            //Console.WriteLine("--------------------------------");
 
-            // 4. Create two sets: Set A and Set B
-            HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
-            HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+            //// 4. Create two sets: Set A and Set B
+            //HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+            //HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
 
-            // 5. UnionWith, IntersectWith, ExceptWith (on copies so each operation is clear)
-            HashSet<int> unionSet = new HashSet<int>(setA);
-            unionSet.UnionWith(setB);
-            Console.WriteLine("5. UnionWith (A ∪ B): " + string.Join(", ", unionSet));
+            //// 5. UnionWith, IntersectWith, ExceptWith (on copies so each operation is clear)
+            //HashSet<int> unionSet = new HashSet<int>(setA);
+            //unionSet.UnionWith(setB);
+            //Console.WriteLine("5. UnionWith (A ∪ B): " + string.Join(", ", unionSet));
 
-            HashSet<int> intersectSet = new HashSet<int>(setA);
-            intersectSet.IntersectWith(setB);
-            Console.WriteLine("   IntersectWith (A ∩ B): " + string.Join(", ", intersectSet));
+            //HashSet<int> intersectSet = new HashSet<int>(setA);
+            //intersectSet.IntersectWith(setB);
+            //Console.WriteLine("   IntersectWith (A ∩ B): " + string.Join(", ", intersectSet));
 
-            HashSet<int> exceptSet = new HashSet<int>(setA);
-            exceptSet.ExceptWith(setB);
-            Console.WriteLine("   ExceptWith (A - B): " + string.Join(", ", exceptSet));
-            Console.WriteLine("--------------------------------");
+            //HashSet<int> exceptSet = new HashSet<int>(setA);
+            //exceptSet.ExceptWith(setB);
+            //Console.WriteLine("   ExceptWith (A - B): " + string.Join(", ", exceptSet));
+            //Console.WriteLine("--------------------------------");
 
-            // 6. Use IsSubsetOf to check if {1, 2} is a subset of Set A
-            HashSet<int> subSet = new HashSet<int> { 1, 2 };
-            bool isSubset = subSet.IsSubsetOf(setA);
-            Console.WriteLine($"6. Is {{1, 2}} a subset of Set A? {isSubset}");
-        
+            //// 6. Use IsSubsetOf to check if {1, 2} is a subset of Set A
+            //HashSet<int> subSet = new HashSet<int> { 1, 2 };
+            //bool isSubset = subSet.IsSubsetOf(setA);
+            //Console.WriteLine($"6. Is {{1, 2}} a subset of Set A? {isSubset}");
+
             #endregion
+            #region Print Queue Simulator
+            Queue<string> printQueue = new Queue<string>();
+            printQueue.Enqueue("Report.pdf");
+            printQueue.Enqueue("Invoice.pdf");
+            printQueue.Enqueue("Letter.docx");
+            printQueue.Enqueue("Resume.pdf");
+            printQueue.Enqueue("Photo.jpg");
 
+            // 1. Print the queue contents and Count
+            Console.WriteLine($"1. Queue Count: {printQueue.Count}");
+            Console.WriteLine("   Contents: " + string.Join(", ", printQueue));
+            Console.WriteLine("--------------------------------");
+
+            // 2. Use Peek to see which document will print next (without removing)
+            Console.WriteLine($"2. Next to print (Peek): {printQueue.Peek()}");
+            Console.WriteLine($"   Count after Peek: {printQueue.Count}");
+            Console.WriteLine("--------------------------------");
+
+            // 3. Process the queue: Dequeue each document and print "Printing: [name]"
+            Console.WriteLine("3. Processing queue:");
+            while (printQueue.Count > 0)
+            {
+                string doc = printQueue.Dequeue();
+                Console.WriteLine($"   Printing: {doc}");
+            }
+            Console.WriteLine($"   Count after processing: {printQueue.Count}");
+            Console.WriteLine("--------------------------------");
+
+            // 4. Try TryDequeue on the now-empty queue
+            bool success = printQueue.TryDequeue(out string? nextDoc);
+            Console.WriteLine($"4. TryDequeue succeeded? {success}, Document: {nextDoc ?? "null"}");
+            #endregion
         }
     }  
 }
