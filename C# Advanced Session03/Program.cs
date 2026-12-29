@@ -49,37 +49,72 @@
 
             #endregion
             #region leadBoard
-            SortedDictionary<int, string> leaderboard = new SortedDictionary<int, string>
-            {
-                { 500, "Ahmed" },
-                { 200, "Sara" },
-                { 800, "Ali" },
-                { 350, "Mona" }
-            };
-            foreach (var entry in leaderboard)
-            {
-                Console.WriteLine($"{entry.Key} = {entry.Value}");
-            }
-            var firstEntry = leaderboard.First();
-            Console.WriteLine($"First key{firstEntry.Key}, First Value: {firstEntry.Value}");
-            bool has500 = leaderboard.ContainsKey(500);
-            Console.WriteLine($" Does score 500 exist? {has500}");
+            //SortedDictionary<int, string> leaderboard = new SortedDictionary<int, string>
+            //{
+            //    { 500, "Ahmed" },
+            //    { 200, "Sara" },
+            //    { 800, "Ali" },
+            //    { 350, "Mona" }
+            //};
+            //foreach (var entry in leaderboard)
+            //{
+            //    Console.WriteLine($"{entry.Key} = {entry.Value}");
+            //}
+            //var firstEntry = leaderboard.First();
+            //Console.WriteLine($"First key{firstEntry.Key}, First Value: {firstEntry.Value}");
+            //bool has500 = leaderboard.ContainsKey(500);
+            //Console.WriteLine($" Does score 500 exist? {has500}");
 
-            if (leaderboard.TryGetValue(900, out string player999))
+            //if (leaderboard.TryGetValue(900, out string player999))
+            //{
+            //    Console.WriteLine($"Player with score 999: {player999}");
+            //}
+            //else
+            //{
+            //    Console.WriteLine("No player found with score 999.");
+            //}
+            //leaderboard.Remove(200);
+            //Console.WriteLine(" Updated Leaderboard (after removing 200):");
+            //foreach (var entry in leaderboard)
+            //{
+            //    Console.WriteLine($"{entry.Key} = {entry.Value}");
+            //}
+            #endregion
+            #region Phone Book
+            Dictionary<string, string> phoneBook = new Dictionary<string, string>
             {
-                Console.WriteLine($"Player with score 999: {player999}");
-            }
-            else
+                { "Ahmed", "01011112222" },
+                { "Sara", "01022223333" },
+                { "Ali", "01033334444" },
+                { "Mona", "01044445555" }
+            };
+
+            
+            phoneBook["Omar"] = "01055556666";
+            Console.WriteLine(" Added/Updated Omar using [] syntax.");
+
+            try
             {
-                Console.WriteLine("No player found with score 999.");
+                phoneBook.Add("Ahmed", "01000000000");
             }
-            leaderboard.Remove(200);
-            Console.WriteLine(" Updated Leaderboard (after removing 200):");
-            foreach (var entry in leaderboard)
+            catch (ArgumentException ex)
             {
-                Console.WriteLine($"{entry.Key} = {entry.Value}");
+                Console.WriteLine($" Error adding duplicate with .Add(): {ex.Message}");
             }
+            bool added = phoneBook.TryAdd("Ahmed", "01000000000");
+            Console.WriteLine($" TryAdd duplicate result: {added}");
+            string target = "Ziad";
+            bool exists = phoneBook.ContainsKey(target);
+            Console.WriteLine($" Does '{target}' exist? {exists}");
+
+            string contactPhone = phoneBook.TryGetValue(target, out string phone) ? phone : "Not Found";
+            Console.WriteLine($" {target}: {contactPhone}");
+
+            Console.WriteLine(" Keys: " + string.Join(", ", phoneBook.Keys));
+            Console.WriteLine("   Values: " + string.Join(", ", phoneBook.Values));
             #endregion
         }
     }
+    
+    
 }
