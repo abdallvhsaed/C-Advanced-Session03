@@ -81,40 +81,79 @@
             //}
             #endregion
             #region Phone Book
-            Dictionary<string, string> phoneBook = new Dictionary<string, string>
-            {
-                { "Ahmed", "01011112222" },
-                { "Sara", "01022223333" },
-                { "Ali", "01033334444" },
-                { "Mona", "01044445555" }
-            };
+            //Dictionary<string, string> phoneBook = new Dictionary<string, string>
+            //{
+            //    { "Ahmed", "01011112222" },
+            //    { "Sara", "01022223333" },
+            //    { "Ali", "01033334444" },
+            //    { "Mona", "01044445555" }
+            //};
 
             
-            phoneBook["Omar"] = "01055556666";
-            Console.WriteLine(" Added/Updated Omar using [] syntax.");
+            //phoneBook["Omar"] = "01055556666";
+            //Console.WriteLine(" Added/Updated Omar using [] syntax.");
 
-            try
-            {
-                phoneBook.Add("Ahmed", "01000000000");
-            }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine($" Error adding duplicate with .Add(): {ex.Message}");
-            }
-            bool added = phoneBook.TryAdd("Ahmed", "01000000000");
-            Console.WriteLine($" TryAdd duplicate result: {added}");
-            string target = "Ziad";
-            bool exists = phoneBook.ContainsKey(target);
-            Console.WriteLine($" Does '{target}' exist? {exists}");
+            //try
+            //{
+            //    phoneBook.Add("Ahmed", "01000000000");
+            //}
+            //catch (ArgumentException ex)
+            //{
+            //    Console.WriteLine($" Error adding duplicate with .Add(): {ex.Message}");
+            //}
+            //bool added = phoneBook.TryAdd("Ahmed", "01000000000");
+            //Console.WriteLine($" TryAdd duplicate result: {added}");
+            //string target = "Ziad";
+            //bool exists = phoneBook.ContainsKey(target);
+            //Console.WriteLine($" Does '{target}' exist? {exists}");
 
-            string contactPhone = phoneBook.TryGetValue(target, out string phone) ? phone : "Not Found";
-            Console.WriteLine($" {target}: {contactPhone}");
+            //string contactPhone = phoneBook.TryGetValue(target, out string phone) ? phone : "Not Found";
+            //Console.WriteLine($" {target}: {contactPhone}");
 
-            Console.WriteLine(" Keys: " + string.Join(", ", phoneBook.Keys));
-            Console.WriteLine("   Values: " + string.Join(", ", phoneBook.Values));
+            //Console.WriteLine(" Keys: " + string.Join(", ", phoneBook.Keys));
+            //Console.WriteLine("   Values: " + string.Join(", ", phoneBook.Values));
             #endregion
+            #region Unique Email Validator
+            // 1. Create a HashSet<string> with a case-insensitive comparer
+            HashSet<string> emails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            // 2. Add emails
+            emails.Add("ahmed@test.com");
+            emails.Add("AHMED@test.com");
+            emails.Add("sara@test.com");
+            emails.Add("Sara@Test.Com");
+
+            // 3. Print Count and explain why
+            Console.WriteLine($"3. Stored emails count: {emails.Count}");
+            Console.WriteLine("   Emails: " + string.Join(", ", emails));
+            Console.WriteLine("   Why: HashSet prevents duplicates, and StringComparer.OrdinalIgnoreCase treats uppercase/lowercase versions of the same email as equal.");
+            Console.WriteLine("--------------------------------");
+
+            // 4. Create two sets: Set A and Set B
+            HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+            HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+
+            // 5. UnionWith, IntersectWith, ExceptWith (on copies so each operation is clear)
+            HashSet<int> unionSet = new HashSet<int>(setA);
+            unionSet.UnionWith(setB);
+            Console.WriteLine("5. UnionWith (A ∪ B): " + string.Join(", ", unionSet));
+
+            HashSet<int> intersectSet = new HashSet<int>(setA);
+            intersectSet.IntersectWith(setB);
+            Console.WriteLine("   IntersectWith (A ∩ B): " + string.Join(", ", intersectSet));
+
+            HashSet<int> exceptSet = new HashSet<int>(setA);
+            exceptSet.ExceptWith(setB);
+            Console.WriteLine("   ExceptWith (A - B): " + string.Join(", ", exceptSet));
+            Console.WriteLine("--------------------------------");
+
+            // 6. Use IsSubsetOf to check if {1, 2} is a subset of Set A
+            HashSet<int> subSet = new HashSet<int> { 1, 2 };
+            bool isSubset = subSet.IsSubsetOf(setA);
+            Console.WriteLine($"6. Is {{1, 2}} a subset of Set A? {isSubset}");
+        
+            #endregion
+
         }
-    }
-    
-    
+    }  
 }
